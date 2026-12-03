@@ -358,16 +358,33 @@ function renderPortfolioItem(item) {
         content.appendChild(authors);
     }
 
-    if (item.venueHtml) {
-        var venue = document.createElement('p');
-        venue.className = 'item-venue';
-        venue.innerHTML = item.venueHtml;
-        content.appendChild(venue);
-    } else if (item.metaHtml) {
-        var meta = document.createElement('p');
-        meta.className = 'item-meta';
-        meta.innerHTML = item.metaHtml;
-        content.appendChild(meta);
+    var metaRow = null;
+    if (item.venueHtml || item.metaHtml || item.featured) {
+        metaRow = document.createElement('p');
+        metaRow.className = item.venueHtml ? 'item-venue' : 'item-meta';
+
+        if (item.venueHtml || item.metaHtml) {
+            var metaText = document.createElement('span');
+            metaText.className = 'item-venue-text';
+            metaText.innerHTML = item.venueHtml || item.metaHtml;
+            metaRow.appendChild(metaText);
+        }
+
+        if (item.featured) {
+            var badge = document.createElement('span');
+            badge.className = 'item-badge';
+            badge.textContent = 'Featured';
+            metaRow.appendChild(badge);
+        }
+
+        content.appendChild(metaRow);
+    }
+
+    if (item.summary) {
+        var summary = document.createElement('p');
+        summary.className = 'item-summary';
+        summary.textContent = item.summary;
+        content.appendChild(summary);
     }
 
     if (Array.isArray(item.links) && item.links.length) {
@@ -400,13 +417,6 @@ function renderPortfolioItem(item) {
         if (links.childNodes.length) {
             content.appendChild(links);
         }
-    }
-
-    if (item.summary) {
-        var summary = document.createElement('p');
-        summary.className = 'item-summary';
-        summary.textContent = item.summary;
-        content.appendChild(summary);
     }
 
     article.appendChild(content);
